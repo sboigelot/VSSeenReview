@@ -4,6 +4,7 @@
 	"description": "Track which agent changes you have read: per-hunk 'seen' marks against a private git index, reviewed one full file at a time.",
 	"publisher": "togis",
 	"version": "0.1.3",
+	"license": "MIT",
 	"engines": {
 		"vscode": "^1.90.0"
 	},
