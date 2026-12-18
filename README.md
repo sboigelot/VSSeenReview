@@ -39,6 +39,10 @@ file at a time, and mark hunks as seen.
   the built-in revert), so the file on disk always matches what you
   see.
 - View menu: Mark Everything Seen, Reset Seen State To HEAD.
+- Setting `devinSeen.defaultViewMode` (`list` default, or `tree`)
+  picks the initial view mode. Toggling the mode in the view
+  overrides it per workspace; workspaces where you never toggled
+  follow the setting live.
 
 ## Install
 

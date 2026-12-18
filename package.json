@@ -3,7 +3,7 @@
 	"displayName": "Devin Seen Review",
 	"description": "Track which agent changes you have read: per-hunk 'seen' marks against a private git index, reviewed one full file at a time.",
 	"publisher": "togis",
-	"version": "0.1.4",
+	"version": "0.1.5",
 	"license": "MIT",
 	"engines": {
 		"vscode": "^1.90.0"
@@ -16,6 +16,20 @@
 		"contribDiffEditorGutterToolBarMenus"
 	],
 	"contributes": {
+		"configuration": {
+			"title": "Seen Review",
+			"properties": {
+				"devinSeen.defaultViewMode": {
+					"type": "string",
+					"enum": [
+						"list",
+						"tree"
+					],
+					"default": "list",
+					"description": "Default mode of the Unread view. Toggling the mode in the view itself overrides this per workspace."
+				}
+			}
+		},
 		"viewsContainers": {
 			"activitybar": [
 				{
