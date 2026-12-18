@@ -1,0 +1,166 @@
+{
+	"name": "devin-seen-review",
+	"displayName": "Devin Seen Review",
+	"description": "Track which agent changes you have read: per-hunk 'seen' marks against a private git index, reviewed one full file at a time.",
+	"publisher": "togis",
+	"version": "0.1.3",
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"main": "./extension.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"enabledApiProposals": [
+		"contribDiffEditorGutterToolBarMenus"
+	],
+	"contributes": {
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "devinSeen",
+					"title": "Seen Review",
+					"icon": "media/eye.svg"
+				}
+			]
+		},
+		"views": {
+			"devinSeen": [
+				{
+					"id": "devinSeen.unread",
+					"name": "Unread"
+				}
+			]
+		},
+		"viewsWelcome": [
+			{
+				"view": "devinSeen.unread",
+				"contents": "Everything seen."
+			}
+		],
+		"commands": [
+			{
+				"command": "devinSeen.openReview",
+				"title": "Seen Review: Open Review Diff",
+				"icon": "$(eye)"
+			},
+			{
+				"command": "devinSeen.markHunkSeen",
+				"title": "Mark Hunk Seen",
+				"icon": "$(eye)"
+			},
+			{
+				"command": "devinSeen.markFileSeen",
+				"title": "Seen Review: Mark File Seen",
+				"icon": "$(check-all)"
+			},
+			{
+				"command": "devinSeen.markAllSeen",
+				"title": "Seen Review: Mark Everything Seen"
+			},
+			{
+				"command": "devinSeen.resetToHead",
+				"title": "Seen Review: Reset Seen State To HEAD"
+			},
+			{
+				"command": "devinSeen.openNextUnread",
+				"title": "Seen Review: Open Next Unread File",
+				"icon": "$(arrow-right)"
+			},
+			{
+				"command": "devinSeen.refresh",
+				"title": "Seen Review: Refresh",
+				"icon": "$(refresh)"
+			},
+			{
+				"command": "devinSeen.viewAsList",
+				"title": "Show as List",
+				"category": "Seen Review",
+				"icon": "$(list-flat)"
+			},
+			{
+				"command": "devinSeen.viewAsTree",
+				"title": "Show as Tree",
+				"category": "Seen Review",
+				"icon": "$(list-tree)"
+			}
+		],
+		"menus": {
+			"diffEditor/gutter/hunk": [
+				{
+					"command": "devinSeen.markHunkSeen",
+					"group": "primary@5",
+					"when": "diffEditorOriginalUri =~ /^devin-seen:/"
+				}
+			],
+			"editor/title": [
+				{
+					"command": "devinSeen.markFileSeen",
+					"group": "navigation@1",
+					"when": "isInDiffEditor && diffEditorOriginalUri =~ /^devin-seen:/"
+				},
+				{
+					"command": "devinSeen.openNextUnread",
+					"group": "navigation@2",
+					"when": "isInDiffEditor && diffEditorOriginalUri =~ /^devin-seen:/"
+				},
+				{
+					"command": "devinSeen.openReview",
+					"group": "navigation",
+					"when": "!isInDiffEditor && resourceScheme == file"
+				}
+			],
+			"view/title": [
+				{
+					"command": "devinSeen.viewAsList",
+					"group": "navigation@0",
+					"when": "view == devinSeen.unread && devinSeen.viewMode == tree"
+				},
+				{
+					"command": "devinSeen.viewAsTree",
+					"group": "navigation@0",
+					"when": "view == devinSeen.unread && devinSeen.viewMode == list"
+				},
+				{
+					"command": "devinSeen.openNextUnread",
+					"group": "navigation@1",
+					"when": "view == devinSeen.unread"
+				},
+				{
+					"command": "devinSeen.refresh",
+					"group": "navigation@2",
+					"when": "view == devinSeen.unread"
+				},
+				{
+					"command": "devinSeen.markAllSeen",
+					"group": "seen@1",
+					"when": "view == devinSeen.unread"
+				},
+				{
+					"command": "devinSeen.resetToHead",
+					"group": "seen@2",
+					"when": "view == devinSeen.unread"
+				}
+			],
+			"view/item/context": [
+				{
+					"command": "devinSeen.markFileSeen",
+					"group": "inline",
+					"when": "view == devinSeen.unread && viewItem == unreadFile"
+				}
+			],
+			"commandPalette": [
+				{
+					"command": "devinSeen.markHunkSeen",
+					"when": "false"
+				}
+			]
+		},
+		"keybindings": [
+			{
+				"command": "devinSeen.openNextUnread",
+				"key": "ctrl+alt+u"
+			}
+		]
+	}
+}
