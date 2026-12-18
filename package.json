@@ -3,7 +3,7 @@
 	"displayName": "Devin Seen Review",
 	"description": "Track which agent changes you have read: per-hunk 'seen' marks against a private git index, reviewed one full file at a time.",
 	"publisher": "togis",
-	"version": "0.1.3",
+	"version": "0.1.4",
 	"license": "MIT",
 	"engines": {
 		"vscode": "^1.90.0"
@@ -53,6 +53,11 @@
 			{
 				"command": "devinSeen.markFileSeen",
 				"title": "Seen Review: Mark File Seen",
+				"icon": "$(check-all)"
+			},
+			{
+				"command": "devinSeen.markFolderSeen",
+				"title": "Seen Review: Mark Folder Seen",
 				"icon": "$(check-all)"
 			},
 			{
@@ -148,6 +153,11 @@
 					"command": "devinSeen.markFileSeen",
 					"group": "inline",
 					"when": "view == devinSeen.unread && viewItem == unreadFile"
+				},
+				{
+					"command": "devinSeen.markFolderSeen",
+					"group": "inline",
+					"when": "view == devinSeen.unread && viewItem == unreadFolder"
 				}
 			],
 			"commandPalette": [

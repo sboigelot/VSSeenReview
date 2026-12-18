@@ -29,6 +29,8 @@ file at a time, and mark hunks as seen.
   grouped by folder (toggle in the view title, remembered per
   workspace), with `+/−` counts and a badge. Click a file to open its
   review diff; the inline check marks the whole file seen.
+  In tree mode, folder nodes have an inline **Mark Folder Seen**
+  button (the repo node marks the whole repository).
 - **Review diff**: seen baseline vs current file. Hover a change: the
   margin toolbar has the eye button **Mark Hunk Seen**, next to the
   built-in revert.
